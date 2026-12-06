@@ -2,7 +2,7 @@
 // to t and returns the view the kit renders, so ?t= seeks frame-exact and films can capture any time.
 // Content is neutral and Talk-shaped: the user asks whether the test run passed.
 // Imports the committed bundle, so the demo runs from a static server with no build or node_modules.
-import { createBlackboard, feedFrom, normalize } from '../dist/lanes-kit.js'
+import { createBlackboard, feedFrom, normalize } from '../dist/orbitals.js'
 
 export const DURATION = 27
 

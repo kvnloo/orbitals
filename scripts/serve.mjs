@@ -1,4 +1,4 @@
-// A tiny static server for the demo: node scripts/serve.mjs [port] -> http://127.0.0.1:PORT/demo/
+// A tiny static server for the demo: node scripts/serve.mjs [port] -> http://127.0.0.1:PORT/demo/ (and /demo/elements.html)
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, join, normalize, sep } from 'node:path'
@@ -23,5 +23,6 @@ export function serve(port = 0) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const s = await serve(Number(process.argv[2] ?? 4173))
-  console.log(`lanes-kit demo: http://127.0.0.1:${s.address().port}/demo/`)
+  const base = `http://127.0.0.1:${s.address().port}`
+  console.log(`orbitals demo: ${base}/demo/   elements: ${base}/demo/elements.html`)
 }

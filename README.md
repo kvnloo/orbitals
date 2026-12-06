@@ -1,9 +1,58 @@
-# lanes-kit
+# Orbitals
 
-A framework-free UI layer for **voice lanes**. Helper-model lanes orbit a live voice orb, a results
-blackboard shows what the lanes know, and a council convenes when lanes disagree. It sits on top of an
-orb library (thinking-orbs, ice-orb or the Jarvis orb) and never restyles it. It ships 8 themes and a one-screen phone
-layout, and it drops into a plain-JS voice panel such as hermes-talk's Talk panel.
+**`@kvnloo/orbitals`** (repo [`kvnloo/orbitals`](https://github.com/kvnloo/orbitals), formerly `lanes-kit`): a framework-free UI
+library for agent orchestration, in two halves that share one set of 8 themes.
+
+1. **AODL Orchestration Elements.** All 15 [AODL](https://github.com/kvnloo/aodl) swarm topologies, plus `C(RAID)` and the
+   fail-closed `unknown` tile, drawn as animated elements and laid out as a four-family periodic table. Pure renderers
+   (`renderElement`, `renderElementCard`, `renderElementsTable`), a spec bridge (`elementFromAodl`), live mounts
+   (`mountElement`, `mountElementCard`) and a standalone `@kvnloo/orbitals/elements` bundle. The encodings are pinned in
+   `src/aodl-data.js` and re-synced from `kvnloo/aodl` with `npm run sync:aodl`.
+2. **Voice Lanes UI.** Helper-model lanes orbit a live voice orb, a results blackboard (or the context board) shows what
+   the lanes know, and a council convenes when lanes disagree. It sits on top of an orb library (thinking-orbs, ice-orb
+   or the Jarvis orb) and never restyles it, ships 8 themes and a one-screen phone layout, and drops into a plain-JS voice
+   panel such as hermes-talk's Talk panel.
+
+**Live demos**
+
+- **[Orchestration Elements, the periodic table](https://kvnloo.github.io/orbitals/demo/elements.html)**
+- **[Voice Lanes, interactive demo](https://kvnloo.github.io/orbitals/demo/)**
+- **[Gallery](https://kvnloo.github.io/orbitals/demo/gallery.html)** (every theme on one scenario, plus the states strip)
+
+> **Renamed from `lanes-kit`.** Every old import and CDN URL keeps working: `dist/lanes-kit.js`, `dist/lanes-kit.css` and
+> `dist/lanes-kit.base.css` are kept as aliases, and `@kvnloo/orbitals/lanes-kit` / `@kvnloo/orbitals/lanes-kit.css` are in the
+> export map. The CSS contract is unchanged (`.lk-*` classes and `data-lk-theme`), so hosts (Hermes Talk, Dash, z0code, TV)
+> need no edits. See [Install](#install).
+
+## Orchestration Elements
+
+Each AODL topology is a small animated element with a number, a symbol and a family, laid out like a periodic table:
+
+| Family | Elements |
+|---|---|
+| **Linear & Bounded** | `solo`, `paired`, `pipeline`, `ring` |
+| **Fan-out & Hub** | `parallel`, `star`, `hierarchy`, `council` |
+| **Shared State & Governance** | `supervisor`, `blackboard`, `marketplace`, `cluster` |
+| **Peer & Emergent** | `mesh`, `swarm`, `hybrid`, `craid` (the named C(RAID) program) |
+
+`unknown` (00) sits outside the table as the fail-closed tile: a graph the catalog cannot place is shown as unknown, never
+guessed. Runtime state (`running`, `claimed`, `paused`, `stale`, `blocked`) is layered on any element.
+
+```js
+import { renderElement, renderElementsTable, elementFromAodl, mountElement } from '@kvnloo/orbitals/elements'
+
+renderElement('council', 3.2, { theme: 'synth', labels: true })      // pure SVG string, same (id, t) -> same bytes
+renderElementsTable({ includeUnknown: true }, 2)                      // the whole periodic table as HTML
+const spec = elementFromAodl(aodlDocument)                            // an AODL JSON doc -> an element spec
+mountElement(document.getElementById('stage'), { spec, theme: 'talk' })        // live loop, reduced-motion aware
+```
+
+`@kvnloo/orbitals/elements` is the elements layer alone (no orb engines); the core bundle exports the same functions with
+the same bytes. Demo: [`demo/elements.html`](demo/elements.html).
+
+## Voice Lanes
+
+Orbiting helper-model lanes around a voice orb:
 
 <p align="center"><a href="https://github.com/kvnloo/lanes-kit/releases/download/v0.2.0/jarvis-lanes-12s-1080-design-language.mp4"><img src="docs/media/jarvis-lanes.gif" width="560" alt="Jarvis orb: lanes pinch off the orb like clay, orbit in mote bands, and are absorbed back"></a></p>
 
@@ -21,9 +70,9 @@ Showcase clips are attached to the releases: 9 films plus 2 phone screen capture
 [v0.1.0](https://github.com/kvnloo/lanes-kit/releases/tag/v0.1.0); the Jarvis clay clip and two context-board
 clips on [v0.2.0](https://github.com/kvnloo/lanes-kit/releases/tag/v0.2.0).
 
-## Three orb families
+### Three orb families
 
-lanes-kit adds lanes around an orb library and never restyles it. Three families plug in, each a small adapter:
+Orbitals adds lanes around an orb library and never restyles it. Three families plug in, each a small adapter:
 
 ![thinking-orbs, ice-orb and jarvis-orb in the same call](docs/media/orb-families.jpg)
 
@@ -46,17 +95,17 @@ lanes-kit adds lanes around an orb library and never restyles it. Three families
 From GitHub, pinned to a tag:
 
 ```sh
-npm i github:kvnloo/lanes-kit#v0.2.0
+npm i github:kvnloo/orbitals#v0.3.0
 ```
 
 Or without npm, as a plain module from jsDelivr (pinned to the same tag):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/lanes-kit.base.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/themes/talk.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/orbitals.base.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/themes/talk.css">
 <div id="lanes" style="height: 100dvh"></div>
 <script type="module">
-  import { mountLanesPanel } from 'https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/lanes-kit.js'
+  import { mountLanesPanel } from 'https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/orbitals.js'
   const panel = mountLanesPanel(document.getElementById('lanes'), { theme: 'talk' })
   panel.update(await (await fetch('/blackboard?call=abc')).json())   // a Blackboard.read() JSON
   panel.setCall('listening', { heard: 'Did the test run pass?' })
@@ -66,29 +115,48 @@ Or without npm, as a plain module from jsDelivr (pinned to the same tag):
 The Jarvis orb (three.js, inlined) and its theme from the same CDN, with the context board:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/lanes-kit.base.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/themes/jarvis.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/orbitals.base.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/themes/jarvis.css">
 <div id="lanes" style="height: 100dvh"></div>
 <script type="module">
-  import { mountLanesPanel, registerOrbAdapter } from 'https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/lanes-kit.js'
-  import { jarvisOrbAdapter } from 'https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist/adapters/jarvis-orb.js'
+  import { mountLanesPanel, registerOrbAdapter } from 'https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/orbitals.js'
+  import { jarvisOrbAdapter } from 'https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/adapters/jarvis-orb.js'
   registerOrbAdapter('jarvis-orb', jarvisOrbAdapter)   // the WebGL build; without this the vector build draws
   const panel = mountLanesPanel(document.getElementById('lanes'), { theme: 'jarvis', board: 'v2' })
 </script>
 ```
 
+The Orchestration Elements alone:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/orbitals.css">
+<div id="table"></div>
+<script type="module">
+  import { renderElementsTable } from 'https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist/elements.js'
+  document.getElementById('table').innerHTML = renderElementsTable({ includeUnknown: true }, 0)
+</script>
+```
+
+**Coming from `lanes-kit`?** Nothing breaks. The old file names are kept as aliases of the new ones (`lanes-kit.js` is a tiny
+`export * from './orbitals.js'` shim; the two CSS files are copies), so a pinned `lanes-kit@v0.2.0` CDN URL keeps working
+and a new `orbitals@v0.3.0/dist/lanes-kit.js` URL gives the new code under the old name. In npm, `import ... from '@kvnloo/orbitals/lanes-kit'`
+and `import '@kvnloo/orbitals/lanes-kit.css'` resolve to them. Prefer the new names going forward.
+
 ### What the package exports
 
 | Import | File | What it is |
 |---|---|---|
-| `lanes-kit` | `dist/lanes-kit.js` | the core: every renderer and mount, all three orb adapters registered (the Jarvis one as its dependency-free vector build), one ESM file (the thinking-orbs engine and ice-orb are inlined; no three.js) |
-| `lanes-kit/base.css` | `dist/lanes-kit.base.css` | layout and components, theme-agnostic |
-| `lanes-kit/themes/<name>.css` | `dist/themes/<name>.css` | one theme, standalone: colour tokens, generated motion tokens (`--lk-motion-ease`, `--lk-motion-split`, spring decay / frequency, trail, pulse), a hue per role ring and per provider, and that theme's own structure |
-| `lanes-kit/lanes-kit.css` | `dist/lanes-kit.css` | base plus all eight themes |
-| `lanes-kit/adapters/thinking-orbs` | `dist/adapters/thinking-orbs.js` | the thinking-orbs adapter with its engine, standalone |
-| `lanes-kit/adapters/ice-orb` | `dist/adapters/ice-orb.js` | the ice-orb adapter with the library, standalone |
-| `lanes-kit/adapters/jarvis-orb` | `dist/adapters/jarvis-orb.js` | the Jarvis orb drawn with three.js / WebGL, standalone (three is inlined; this is the only file that carries it) |
-| `lanes-kit/src` | `src/index.js` | the unbundled sources, for your own bundler |
+| `@kvnloo/orbitals` | `dist/orbitals.js` | the core: every renderer and mount (voice lanes and Orchestration Elements), all three orb adapters registered (the Jarvis one as its dependency-free vector build), one ESM file (the thinking-orbs engine and ice-orb are inlined; no three.js) |
+| `@kvnloo/orbitals/elements` | `dist/elements.js` | the Orchestration Elements layer alone: catalog, renderers, mounts (no orb engines) |
+| `@kvnloo/orbitals/base.css` | `dist/orbitals.base.css` | layout and components, theme-agnostic |
+| `@kvnloo/orbitals/themes/<name>.css` | `dist/themes/<name>.css` | one theme, standalone: colour tokens, generated motion tokens (`--lk-motion-ease`, `--lk-motion-split`, spring decay / frequency, trail, pulse), a hue per role ring and per provider, and that theme's own structure |
+| `@kvnloo/orbitals/orbitals.css` | `dist/orbitals.css` | base plus all eight themes |
+| `@kvnloo/orbitals/lanes-kit` | `dist/lanes-kit.js` | **compat alias**: re-exports `orbitals.js` under the pre-0.3 name |
+| `@kvnloo/orbitals/lanes-kit.css` | `dist/lanes-kit.css` | **compat alias**: identical to `orbitals.css` (`dist/lanes-kit.base.css` likewise mirrors `orbitals.base.css`) |
+| `@kvnloo/orbitals/adapters/thinking-orbs` | `dist/adapters/thinking-orbs.js` | the thinking-orbs adapter with its engine, standalone |
+| `@kvnloo/orbitals/adapters/ice-orb` | `dist/adapters/ice-orb.js` | the ice-orb adapter with the library, standalone |
+| `@kvnloo/orbitals/adapters/jarvis-orb` | `dist/adapters/jarvis-orb.js` | the Jarvis orb drawn with three.js / WebGL, standalone (three is inlined; this is the only file that carries it) |
+| `@kvnloo/orbitals/src` | `src/index.js` | the unbundled sources, for your own bundler |
 
 The core already registers all three adapters. Use the adapter entry points when you build from `src/`, or
 when you register an adapter under a new name.
@@ -117,7 +185,7 @@ length, pulse rate, ease). Themes differ in structure as well as colour.
 
 **Switching themes.** Load `base.css` plus the theme files you offer, then pick one per mount:
 `mountLanesPanel(el, { theme: 'dash' })`. The mount writes `data-lk-theme` on its root, so switching is
-`panel.destroy()` and a new mount with the other name. You can also load `lanes-kit.css` (all themes) and
+`panel.destroy()` and a new mount with the other name. You can also load `orbitals.css` (all themes) and
 skip the per-theme files. A partial theme object (`{ accent: '#f60', roles: { fast: '#fc0' } }`) is merged
 over `talk`. SVG frames carry literal colours, so they stay correct when a film renderer rasterises them
 on their own.
@@ -178,12 +246,12 @@ drafts stay in the lane chips, and agreement adds backer dots, never cards.
 
 ## Orb adapters: a layer, not a replacement
 
-lanes-kit is a **layer**. It adds lanes, the blackboard, the council and their motion around an existing
+Orbitals is a **layer**. It adds lanes, the blackboard, the council and their motion around an existing
 voice-orb library, and it never restyles that library's own look or motion. An orb plugs in through a
 small adapter:
 
 ```js
-import { registerOrbAdapter, mountLanesPanel } from 'lanes-kit'
+import { registerOrbAdapter, mountLanesPanel } from '@kvnloo/orbitals'
 registerOrbAdapter('my-orb', {
   ethos: 'one line: what this orb is, which the layer must not change',
   modeOf: state => 'my-mode',                    // the library's name for what a call state shows
@@ -210,7 +278,7 @@ mountLanesPanel(el, { theme: 'talk', orb: 'my-orb' })   // or set `orb` on a the
   one ice-white glass sphere that breathes, drifts nine specks, rings while the caller speaks, flutters
   while the voice talks, and quickens its drift while it thinks. Its inputs are continuous levels, not
   modes, so call states only drive `listen`, `talk` and `think`, eased in and out. The adapter uses the
-  library's bare entry (`ice-orb/bare`, no lane orbits, because lanes-kit draws its own) and embeds the
+  library's bare entry (`ice-orb/bare`, no lane orbits, because Orbitals draws its own) and embeds the
   orb's SVG unchanged. The dependency is pinned to a commit: `"ice-orb": "github:kvnloo/ice-orb#9df5a62"`.
   The `canvas` theme uses ice-orb by default.
 - **jarvis-orb** ([TheStack-ai/jarvis-orb](https://github.com/TheStack-ai/jarvis-orb), MIT, by thestack-ai):
@@ -227,10 +295,10 @@ mountLanesPanel(el, { theme: 'talk', orb: 'my-orb' })   // or set `orb` on a the
   The noise is driven by `t` and the bloom is a pure function of the frame, so `seek(t)` is frame-exact in
   any order. `prefers-reduced-motion` shows one settled pose. The `jarvis` theme uses it by default.
 
-  The orb's README event table, mapped onto lanes-kit (the reactions are the orb's own; the layer only says
+  The orb's README event table, mapped onto Orbitals (the reactions are the orb's own; the layer only says
   when they fire):
 
-  | the orb's event | its reaction | lanes-kit trigger |
+  | the orb's event | its reaction | Orbitals trigger |
   |---|---|---|
   | memory saved | particles absorb into the orb | a lane's draft or evidence lands on the board (`packet`, `progress`) |
   | contradiction detected | red / orange pulse | a conflict or a correction (`conflict`, `correct`; entering `conflict` / `corrected`) |
@@ -243,11 +311,11 @@ mountLanesPanel(el, { theme: 'talk', orb: 'my-orb' })   // or set `orb` on a the
 
   **Lanes are its sub-orbs.** In a lane orbit this adapter draws the lanes itself (`drawsPlanets`): each
   lane is one of the original's sub-orbs (same sphere, same shader material, bloom and displacement, about
-  0.15x the main orb), placed by lanes-kit's orbit maths (ring per role, fast lanes lap fastest) and leaving
+  0.15x the main orb), placed by Orbitals' orbit maths (ring per role, fast lanes lap fastest) and leaving
   a faint wake of the orb's own motes. The role only leans the orb's colours; lane states are the orb's own
   reactions on the sub-orb: thinking = violet shift, verified = cyan flash, corrected / in conflict = red
   overlay, a write = swell, stalled / refused = the original's disconnected grey. Every other adapter keeps
-  lanes-kit's planets.
+  Orbitals' planets.
 
   **Size cap.** The orb's reactions keep their motion, but its silhouette passes through a soft knee: its
   on-screen radius never exceeds ~1.1x its resting radius (`SIZE_CAP`; orb.js's own `entity_update` is
@@ -260,12 +328,12 @@ mountLanesPanel(el, { theme: 'talk', orb: 'my-orb' })   // or set `orb` on a the
 
   Two builds, one orb: the core registers `jarvis-orb` as a **dependency-free vector build** (the same
   silhouette from the same simplex noise, gradients for the bands; what node, tests and a no-WebGL browser
-  draw). To draw the real three.js scene, import `lanes-kit/adapters/jarvis-orb` and register it over that
+  draw). To draw the real three.js scene, import `@kvnloo/orbitals/adapters/jarvis-orb` and register it over that
   name:
 
   ```js
-  import { registerOrbAdapter, mountLanesPanel } from 'lanes-kit'
-  import { jarvisOrbAdapter } from 'lanes-kit/adapters/jarvis-orb'   // three.js is inlined in this file
+  import { registerOrbAdapter, mountLanesPanel } from '@kvnloo/orbitals'
+  import { jarvisOrbAdapter } from '@kvnloo/orbitals/adapters/jarvis-orb'   // three.js is inlined in this file
   registerOrbAdapter('jarvis-orb', jarvisOrbAdapter)
   mountLanesPanel(el, { theme: 'jarvis' })                           // or { orb: 'jarvis-orb' } on any theme
   ```
@@ -365,16 +433,16 @@ the `Blackboard.read()` JSON:
 
 ```js
 // ui/talk-surface.js
-const LANES = 'https://cdn.jsdelivr.net/gh/kvnloo/lanes-kit@v0.2.0/dist'
+const LANES = 'https://cdn.jsdelivr.net/gh/kvnloo/orbitals@v0.3.0/dist'
 let lanes = null
 
 export async function mountLanes(host, { theme = 'talk' } = {}) {
   if (!document.querySelector('link[data-lanes-kit]')) {
-    for (const href of [`${LANES}/lanes-kit.base.css`, `${LANES}/themes/${theme}.css`]) {
+    for (const href of [`${LANES}/orbitals.base.css`, `${LANES}/themes/${theme}.css`]) {
       document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href, dataset: { lanesKit: '' } }))
     }
   }
-  const { mountLanesPanel } = await import(`${LANES}/lanes-kit.js`)
+  const { mountLanesPanel } = await import(`${LANES}/orbitals.js`)
   lanes = mountLanesPanel(host, { theme })        // phone layout below 560 px, wide above
   return lanes
 }
@@ -395,11 +463,13 @@ and serve `dist/` next to Talk's other static files.
 
 ```sh
 npm run demo   # http://127.0.0.1:4173/demo/?scenario=ci-triage&theme=talk&t=12.4  (?play autoplays)
+               # http://127.0.0.1:4173/demo/elements.html  the Orchestration Elements periodic table
                # http://127.0.0.1:4173/demo/gallery.html   every theme on one scenario + the states strip
                # http://127.0.0.1:4173/demo/stage.html?scenario=…&theme=…&t=…   1920x1080 film stage
 ```
 
-The live demo and gallery are also on GitHub Pages: <https://kvnloo.github.io/lanes-kit/demo/>. The
+The live demos are on GitHub Pages: [Voice Lanes](https://kvnloo.github.io/orbitals/demo/),
+[Elements](https://kvnloo.github.io/orbitals/demo/elements.html) and [Gallery](https://kvnloo.github.io/orbitals/demo/gallery.html). The
 demo switches to the phone layout on a phone.
 
 There are six deterministic, seekable workflows (`demo/scenarios.js`, built with `createScenario`):
@@ -410,7 +480,7 @@ There are six deterministic, seekable workflows (`demo/scenarios.js`, built with
 
 ```sh
 npm test                 # node --test: orbit math, orb adapters, blackboard, reducers, scenario determinism,
-                         # snapshots, the phone renderers and the package export map
+                         # snapshots, the phone renderers, the Orchestration Elements and the package export map (including the lanes-kit aliases)
 npm run test:render      # headless Chromium, wide layout: every scenario x theme at its moments
 npm run test:phone       # headless Chromium at 390x844 and 360x780 (isMobile, touch): one screen, key state
                          # above the fold, no chip wraps or truncates, no truncated headers, no text under
@@ -424,15 +494,15 @@ npm run test:bloom       # the text-safe bloom gate: luminance under every text 
 node scripts/phone-clip.mjs out.mp4 ci-triage canvas 4 19 --ui='14.9:history;17.1:close'   # phone capture
 ```
 
-`npm run build` rebuilds `dist/` with esbuild. `UPDATE_SNAPSHOTS=1 npm test` re-records the snapshot
+`npm run build` rebuilds `dist/` with esbuild (the `lanes-kit` aliases included). `npm run sync:aodl` re-pins the AODL encodings from a local `kvnloo/aodl` checkout. `UPDATE_SNAPSHOTS=1 npm test` re-records the snapshot
 hashes after a deliberate visual change. `scripts/readme-media.sh` and `scripts/readme-media-v2.sh` regenerate `docs/media/`.
 
 ## Credits
 
 - [thinking-orbs](https://github.com/Jakubantalik/thinking-orbs) by **Jakub Antalik**, MIT (copyright Jakub Antalik). Its engine
-  (`MODE_FRAMES`, `resolvePreset`) is used unmodified and inlined into `dist/lanes-kit.js`.
+  (`MODE_FRAMES`, `resolvePreset`) is used unmodified and inlined into `dist/orbitals.js`.
 - [ice-orb](https://github.com/kvnloo/ice-orb), MIT, used unmodified through its `ice-orb/bare` entry and
-  inlined into `dist/lanes-kit.js`.
+  inlined into `dist/orbitals.js`.
 - [jarvis-orb](https://github.com/TheStack-ai/jarvis-orb) by **thestack-ai** (TheStack-ai), MIT. Its orb
   (`orb/src/orb.js`: shaders, simplex noise, sphere, particles, sub-orbs, bloom chain, event reactions and
   their numbers) is ported to a framework-free scene in `src/adapters/jarvis-orb/`; the `demo` look takes its
@@ -440,7 +510,7 @@ hashes after a deliberate visual change. `scripts/readme-media.sh` and `scripts/
   in the adapter's bundle. [three.js](https://threejs.org) (MIT) is inlined into `dist/adapters/jarvis-orb.js` only.
 - The Jarvis design language (palette, type, motion constants, the dust and shed-mote look) is read from the
   same TheStack-ai/jarvis-orb source and landing page; the clay births, mote field, wakes and momentum model are
-  original to lanes-kit (MIT).
+  original to Orbitals (formerly lanes-kit, MIT).
 - The orbit, spring split-out, trails and rail rows are ported from the voice-lanes canvas film and
   Glide's lane orbit.
 

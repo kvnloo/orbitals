@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
-import * as dist from '../dist/lanes-kit.js'
+import * as dist from '../dist/orbitals.js'
 import * as src from '../src/index.js'
 import { DURATION, MOMENTS, viewAt } from '../demo/timeline.js'
 

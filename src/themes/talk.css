@@ -12,3 +12,5 @@
 /* per-theme phone surfaces: an opaque sheet colour and a few structural touches */
 .lk-root[data-lk-theme='talk'] { --lk-solid: #161616; }
 .lk-panel[data-lk-layout='phone'][data-lk-theme='talk'] { background: #101010; }
+/* orchestration elements: talk tiles */
+.lk-root[data-lk-theme='talk'] .lk-el-card, .lk-el-card.lk-root[data-lk-theme='talk'] { --lk-el-surface: #141414; }

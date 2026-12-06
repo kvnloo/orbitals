@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { THEME_NAMES, knowRows, renderLanesPanel, renderLaneChips, renderPhonePanel, renderPhoneTop, renderSheetPeek, sheetOpen, shortLabel, theme } from '../dist/lanes-kit.js'
+import { THEME_NAMES, knowRows, renderLanesPanel, renderLaneChips, renderPhonePanel, renderPhoneTop, renderSheetPeek, sheetOpen, shortLabel, theme } from '../dist/orbitals.js'
 import { SCENARIOS } from '../demo/scenarios.js'
 
 const main = html => html.split('<div class="lk-scrim"')[0]

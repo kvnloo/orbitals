@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchestration Elements · Orbitals</title>
+  <link rel="stylesheet" href="../dist/orbitals.css">
+  <link rel="stylesheet" href="./worlds.css">
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; background: #0a0a0a; color: #ededed; font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    header.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 20px; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+    header.bar h1 { margin: 0 auto 0 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
+    header.bar h1 small { font-weight: 500; color: #8b8b8b; margin-left: 6px; }
+    header.bar label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #a3a3a3; }
+    header.bar select, header.bar button, header.bar a { font: inherit; font-size: 13px; color: #e5e5e5; background: #151515; border: 1px solid #333; border-radius: 6px; padding: 5px 10px; cursor: pointer; text-decoration: none; }
+    header.bar button[aria-pressed='true'] { border-color: #3b82f6; color: #fff; }
+    .seg { display: inline-flex; border: 1px solid #333; border-radius: 7px; overflow: hidden; }
+    .seg button { border: 0 !important; border-radius: 0 !important; padding: 5px 9px !important; background: #151515; }
+    .seg button + button { border-left: 1px solid #333 !important; }
+    .seg button[aria-pressed='true'] { background: #1f2937; color: #fff; }
+    header.bar input[type=range] { flex: 1 1 120px; min-width: 90px; accent-color: #3b82f6; }
+    .clock { font: 13px ui-monospace, Menlo, monospace; color: #a3a3a3; min-width: 58px; text-align: right; }
+    .world { min-height: calc(100dvh - 52px); }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 460px); gap: 22px; align-items: start; padding: 20px 20px 60px; max-width: 1760px; margin: 0 auto; }
+    @media (max-width: 1040px) { main { grid-template-columns: minmax(0, 1fr); } #inspector { position: static !important; order: -1; } }
+    @media (max-width: 560px) { main { padding: 12px 12px 40px; } header.bar { padding: 8px 12px; } }
+    .intro { margin: 0 0 16px; max-width: 72ch; font-size: 13px; }
+    .intro b { font-weight: 650; }
+    #table { padding: 0; }
+    #table.lk-el-table { background: transparent; }
+    #inspector { position: sticky; top: 72px; }
+    .insp { padding: 14px 16px 16px; border: 1px solid var(--lk-border); border-radius: calc(var(--lk-radius) + 4px); background: var(--lk-el-surface, var(--lk-panel)); }
+    .insp-head { display: flex; align-items: center; gap: 12px; }
+    .insp-z { font: 600 12px/1 var(--lk-mono); color: var(--lk-muted); }
+    .insp-sym { font-weight: 700; font-size: 40px; line-height: 1; font-family: var(--lk-display); color: var(--insp-accent); letter-spacing: -0.02em; }
+    .insp-title { display: flex; flex-direction: column; min-width: 0; }
+    .insp-title h2 { margin: 0; font-weight: 650; font-size: 19px; line-height: 1.2; font-family: var(--lk-display); }
+    .insp-title span { font-size: 12px; color: var(--lk-muted); }
+    .insp-head .lk-el-status { align-self: flex-start; }
+    .insp-stage { margin: 10px -6px 4px; }
+    .insp-stage .lk-el-svg { width: 100%; height: auto; }
+    .insp p.desc { margin: 2px 0 10px; color: var(--lk-muted); font-size: 13px; }
+    .tau { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; font: 12px/1.5 var(--lk-mono); background: color-mix(in srgb, var(--lk-fg) 5%, transparent); border: 1px solid var(--lk-border); overflow-wrap: anywhere; }
+    .tau b { color: var(--insp-accent); font-weight: 600; }
+    .tau[data-bot='true'] b { color: var(--lk-warn); }
+    dl.contract { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 0 0 12px; font-size: 12.5px; }
+    dl.contract dt { color: var(--lk-muted); font: 500 11px/1.7 var(--lk-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    dl.contract dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; }
+    .insp .lk-el-pill { white-space: normal; overflow-wrap: anywhere; }
+    dl.contract dd.note { display: block; color: var(--lk-fg); line-height: 1.45; }
+    .muted { color: var(--lk-muted); }
+    .insp h3 { margin: 12px 0 6px; font: 650 11px/1.2 var(--lk-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lk-muted); }
+    pre.hotl { margin: 0; padding: 10px 12px; max-height: 280px; overflow: auto; border-radius: 8px; font: 11.5px/1.5 var(--lk-mono); color: var(--lk-fg); background: color-mix(in srgb, var(--lk-bg, #000) 60%, rgba(0, 0, 0, 0.35)); border: 1px solid var(--lk-border); }
+    .lk-root[data-lk-theme='paper'] pre.hotl { background: #f6f1e7; }
+    .foot { margin-top: 12px; font-size: 11.5px; color: var(--lk-muted); line-height: 1.5; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1>Orbitals · Elements<small>AODL × Orbitals</small></h1>
+    <label>Theme <select id="theme" aria-label="theme"></select></label>
+    <span class="seg" id="states" role="group" aria-label="runtime state"></span>
+    <button id="play" type="button" aria-pressed="true">Pause</button>
+    <input id="scrub" type="range" min="0" max="9.6" step="0.02" value="0" aria-label="loop time">
+    <span class="clock" id="clock">0.00 s</span>
+    <label>Effort <select id="effort" aria-label="effort"></select></label>
+    <label>Provider <select id="provider" aria-label="provider hue"></select></label>
+    <button id="reduce" type="button" aria-pressed="false">Reduced motion</button>
+    <a href="./index.html">Demo</a>
+    <a href="./gallery.html">Gallery</a>
+  </header>
+  <div class="world" id="world">
+    <main class="lk-root" id="root">
+      <section>
+        <p class="intro muted" id="intro"></p>
+        <div id="table"></div>
+      </section>
+      <aside id="inspector" aria-live="polite"></aside>
+    </main>
+  </div>
+  <script type="module">
+    import { AODL_SOURCE, AODL_VISUAL, ELEMENT_LOOP, ELEMENT_STATES, ELEMENTS, THEMES, THEME_NAMES, elementMeta, elementPills, renderElement, renderElementsTable } from '../dist/orbitals.js'
+
+    const $ = id => document.getElementById(id)
+    const q = new URLSearchParams(location.search)
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+    const reducedPref = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+    const ui = {
+      theme: THEME_NAMES.includes(q.get('theme')) ? q.get('theme') : 'talk',
+      state: ELEMENT_STATES.includes(q.get('state')) ? q.get('state') : 'running',
+      effort: q.get('effort') ?? 'standard',
+      provider: q.get('provider') ?? 'multi',
+      el: ELEMENTS[q.get('el')] ? q.get('el') : 'craid',
+      reduce: q.has('reduce') ? q.get('reduce') !== '0' : reducedPref,
+      playing: !q.has('t'),
+      t: Number(q.get('t')) || 0
+    }
+
+    // controls
+    for (const n of THEME_NAMES) $('theme').add(new Option(THEMES[n].label, n, false, n === ui.theme))
+    for (const e of ['min', 'standard', 'high', 'max']) $('effort').add(new Option(AODL_VISUAL.efforts[e].label, e, false, e === ui.effort))
+    for (const p of ['multi', 'anthropic', 'openai', 'xai', 'moonshot', 'cursor', 'fable']) $('provider').add(new Option(AODL_VISUAL.providers[p].label, p, false, p === ui.provider))
+    for (const s of ELEMENT_STATES) {
+      const b = document.createElement('button')
+      b.type = 'button'
+      b.dataset.state = s
+      b.textContent = AODL_VISUAL.runtimeStates[s].label.replace(' evidence', '')
+      b.title = { running: 'full cadence', claimed: '2.2x slower, hollow hub', paused: 'still', stale: 'still, dashed, muted', blocked: 'still inside a containment pulse' }[s]
+      $('states').append(b)
+    }
+    $('intro').innerHTML = `Every coordination silhouette <b>AODL</b> declares, as one element. <b>Motion means state</b>: each packet, burst, sweep and lock is a coordination event the HOTL contract names; the runtime state only changes the cadence. Hue is the provider and orbits are declared effort; neither compiles to a HOTL kind. <span class="muted">Encodings ${esc(AODL_SOURCE.visualEncodingVersion)} · ir-map ${esc(AODL_SOURCE.irMapEncodingVersion)} · HOTL ${esc(AODL_SOURCE.hotlSpecVersion)}.</span>`
+
+    const spec = id => ({ id, state: ui.state, effort: ui.effort, provider: ui.provider })
+    let stages = []
+    let inspectorStage = null
+
+    function syncUrl() {
+      const u = new URL(location)
+      for (const k of ['theme', 'state', 'effort', 'provider', 'el']) u.searchParams.set(k, ui[k])
+      history.replaceState(null, '', u)
+    }
+
+    function buildTable() {
+      const root = $('root')
+      root.dataset.lkTheme = ui.theme
+      $('world').className = 'world'
+      $('world').dataset.world = ui.theme
+      document.documentElement.style.colorScheme = ui.theme === 'paper' ? 'light' : 'dark'
+      $('table').outerHTML = renderElementsTable({ theme: ui.theme, state: ui.state, effort: ui.effort, provider: ui.provider, includeUnknown: true, interactive: true, selected: ui.el, reduce: ui.reduce }, frameT()).replace('class="lk-root lk-el-table"', 'id="table" class="lk-root lk-el-table"')
+      stages = [...$('table').querySelectorAll('.lk-el-card')].map(card => ({ id: card.dataset.element, host: card.querySelector('.lk-el-stage') }))
+      for (const b of $('states').children) b.setAttribute('aria-pressed', String(b.dataset.state === ui.state))
+      $('reduce').setAttribute('aria-pressed', String(ui.reduce))
+      buildInspector()
+      syncUrl()
+    }
+
+    const chips = (list, kind = 'kind') => list?.length ? list.map(x => `<span class="lk-el-pill" data-kind="${kind}">${esc(x)}</span>`).join('') : '<span class="muted">none declared</span>'
+
+    function hotlSnippet(m) {
+      const g = m.graph
+      const ids = m.roles.map(r => r.replace(/\s+/g, ''))
+      if (m.id === 'unknown') return JSON.stringify({ specVersion: '0.2', intentGraph: { nodes: '…', edges: '…' }, policies: {} }, null, 2) + '\n\n// no topology declared → τ = ⊥ (decoder stays dashed)'
+      if (m.notInferred) {
+        const doc = m.id === 'swarm'
+          ? { specVersion: '0.2', topology: 'swarm', policies: { kinds: ['fanout'], fanIn: 'all', dynamic: { allowed: true, maxChildren: 8, maxDepth: 2 } }, constraints: { budgets: { tokens: 40000 } } }
+          : { specVersion: '0.2', topology: 'hybrid', policies: { kinds: ['sequence', 'fanout', 'reducer'], fanIn: 'reducer' } }
+        return JSON.stringify(doc, null, 2) + `\n\n// not inferred: a drawing never compiles to ${m.id}.\n// requires: ${m.hotl.requires.join('; ')}`
+      }
+      const rel = i => g.relations?.[i] ?? m.hotl.typicalEdges[0] ?? 'dependency'
+      const nodes = g.nodes.map((_, i) => ({ id: ids[i] || `n${i}`, kind: g.kinds?.[i] ?? 'executor' }))
+      const edges = g.edges.map(([a, b], i) => ({ from: nodes[a].id, to: nodes[b].id, relation: rel(i) }))
+      const policies = { kinds: m.hotl.kinds, fanIn: m.hotl.fanIn }
+      if (m.hotl.auction) policies.auction = m.hotl.auction
+      if (m.hotl.dynamic) policies.dynamic = { allowed: true, maxChildren: 4, maxDepth: 2 }
+      if (m.id === 'craid') policies.protocol = 'craid'
+      const doc = { specVersion: '0.2', graphId: `${m.id}-example`, intentGraph: { nodes, edges }, policies }
+      return JSON.stringify(doc, null, 2).replace(/\{\n\s+"(id|from)": ("[^"]*"),\n\s+"(kind|to)": ("[^"]*")(,\n\s+"relation": ("[^"]*"))?\n\s+\}/g, (_, a, b, c, d, _e, f) => `{ "${a}": ${b}, "${c}": ${d}${f ? `, "relation": ${f}` : ''} }`)
+    }
+
+    function tau(m) {
+      if (m.status !== 'expressible') return { bot: true, text: `τ(<b>${m.id}</b>) = ⊥ <span class="muted">(${m.status}${m.id === 'unknown' ? ': validator does not invent a class' : ': never inferred from a drawing'})</span>` }
+      const k = m.hotl.kinds.join(' + ')
+      return { bot: false, text: `τ(<b>${m.id}</b>) = ( Π: ${esc(k)}${m.hotl.fanIn ? `, fanIn ${esc(m.hotl.fanIn)}` : ''} ; E: ${esc(m.hotl.typicalEdges.join(', ') || '∅')} )` }
+    }
+
+    function buildInspector() {
+      const m = elementMeta(ui.el)
+      const card = $('table').querySelector(`.lk-el-card[data-element="${m.id}"]`)
+      const accent = card?.style.getPropertyValue('--lk-el-accent') || m.accent
+      const status = card?.style.getPropertyValue('--lk-el-status') || '#888'
+      const fam = { chain: 'Linear & Bounded', radial: 'Fan-out & Hub', field: 'Shared State & Governance', swarm: 'Peer & Emergent', unknown: 'Fail closed' }[m.family]
+      const tier = { expressible: 'expressible', 'named-hybrid': 'named hybrid', 'not-inferred': 'not inferred', unspecified: 'unspecified' }[m.tier]
+      const tt = tau(m)
+      const rows = [
+        ['status', `<span class="lk-el-pill">${esc(m.status)}</span>${m.named ? '<span class="lk-el-pill" data-kind="fanin">named hybrid program (spec/craid.md)</span>' : ''}`],
+        ['kinds', chips(m.hotl.kinds)],
+        ['fan-in', m.hotl.fanIn ? `<span class="lk-el-pill" data-kind="fanin">${esc(m.hotl.fanIn)}</span>` : '<span class="muted">—</span>'],
+        ['edges', chips(m.hotl.typicalEdges, 'fanin')],
+        m.hotl.typicalNodes.length ? ['nodes', chips(m.hotl.typicalNodes, 'fanin')] : null,
+        m.hotl.auction ? ['auction', `${chips(m.hotl.auction.phases, 'fanin')}<span class="lk-el-pill" data-kind="needs">payment ${esc(m.hotl.auction.payment)}</span>`] : null,
+        m.hotl.dynamic ? ['dynamic', `<span class="lk-el-pill" data-kind="fanin">maxChildren ${esc(m.hotl.dynamic.maxChildren)}</span><span class="lk-el-pill" data-kind="fanin">maxDepth ${esc(m.hotl.dynamic.maxDepth)}</span>`] : null,
+        m.hotl.requires.length ? ['requires', chips(m.hotl.requires, 'needs')] : null,
+        m.hotl.doesNotImply.length ? ['not implied', chips(m.hotl.doesNotImply, 'fanin')] : null,
+        m.hotl.forbidden.length ? ['forbidden', chips(m.hotl.forbidden, 'needs')] : null,
+        m.hotl.example ? ['fixture', `<code class="muted">${esc(m.hotl.example)}</code>`] : null,
+        m.hotl.note ? ['note', esc(m.hotl.note), 'note'] : null
+      ].filter(Boolean)
+      $('inspector').innerHTML = `<div class="insp" style="--insp-accent:${accent};--lk-el-status:${status}">
+        <div class="insp-head"><span class="insp-z">${m.number}</span><span class="insp-sym">${esc(m.symbol)}</span>
+          <span class="insp-title"><h2>${esc(m.label)}</h2><span>${esc(fam)}</span></span>
+          <span class="lk-el-status" data-status="${m.tier}" style="margin-left:auto"><i></i>${tier}</span></div>
+        <div class="insp-stage" id="heroStage"></div>
+        <p class="desc">${esc(m.description)}</p>
+        <div class="tau" data-bot="${tt.bot}">${tt.text}</div>
+        <dl class="contract">${rows.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ''}>${v}</dd>`).join('')}</dl>
+        <h3>HOTL 0.2 sketch</h3>
+        <pre class="hotl">${esc(hotlSnippet(m))}</pre>
+        <p class="foot">Hue = provider · orbits = declared effort (${esc(AODL_VISUAL.efforts[ui.effort]?.label ?? ui.effort)}) · cadence = observed state (${esc(AODL_VISUAL.runtimeStates[ui.state].label)}). None of these compile to a HOTL kind (spec/translation.md §4).</p>
+      </div>`
+      inspectorStage = $('heroStage')
+      draw(true)
+    }
+
+    // time
+    const L = ELEMENT_LOOP
+    let start = performance.now() / 1000 - ui.t
+    const frameT = () => ui.playing ? (performance.now() / 1000 - start) : ui.t
+    let last = -1
+    function draw(force = false) {
+      const t = frameT()
+      if (!force && Math.abs(t - last) < 1 / 30) return
+      last = t
+      const o = { theme: ui.theme, reduce: ui.reduce, size: null }
+      for (const s of stages) s.host.innerHTML = renderElement(spec(s.id), t, o)
+      if (inspectorStage) inspectorStage.innerHTML = renderElement(spec(ui.el), t, { ...o, labels: true, showOrbits: true, showStatusBadge: true })
+      const lt = ((t % L) + L) % L
+      $('clock').textContent = `${lt.toFixed(2)} s`
+      if (ui.playing) $('scrub').value = lt.toFixed(2)
+    }
+    function loop() { if (ui.playing && !ui.reduce) draw(); requestAnimationFrame(loop) }
+
+    // events
+    $('theme').onchange = e => { ui.theme = e.target.value; buildTable() }
+    $('effort').onchange = e => { ui.effort = e.target.value; buildTable() }
+    $('provider').onchange = e => { ui.provider = e.target.value; buildTable() }
+    $('states').onclick = e => { const b = e.target.closest('button'); if (b) { ui.state = b.dataset.state; buildTable() } }
+    $('reduce').onclick = () => { ui.reduce = !ui.reduce; buildTable() }
+    $('play').onclick = () => {
+      ui.playing = !ui.playing
+      if (ui.playing) start = performance.now() / 1000 - ui.t
+      else ui.t = frameT()
+      $('play').textContent = ui.playing ? 'Pause' : 'Play'
+      $('play').setAttribute('aria-pressed', String(ui.playing))
+      draw(true)
+    }
+    $('scrub').oninput = e => { ui.playing = false; ui.t = Number(e.target.value); $('play').textContent = 'Play'; $('play').setAttribute('aria-pressed', 'false'); draw(true) }
+    const pick = card => { if (!card) return; ui.el = card.dataset.element; for (const c of $('root').querySelectorAll('.lk-el-card')) { const on = c === card; c.toggleAttribute('data-selected', on); if (on) c.dataset.selected = 'true'; c.setAttribute('aria-pressed', String(on)) } buildInspector(); syncUrl() }
+    document.addEventListener('click', e => { const c = e.target.closest?.('#table .lk-el-card'); if (c) pick(c) })
+    document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('#table .lk-el-card')) { e.preventDefault(); pick(e.target) } })
+
+    $('play').textContent = ui.playing ? 'Pause' : 'Play'
+    $('play').setAttribute('aria-pressed', String(ui.playing))
+    buildTable()
+    draw(true)
+    requestAnimationFrame(loop)
+  </script>
+</body>
+</html>

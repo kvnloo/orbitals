@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lanes-kit demo</title>
-  <link rel="stylesheet" href="../dist/lanes-kit.css">
+  <title>Orbitals demo</title>
+  <link rel="stylesheet" href="../dist/orbitals.css">
   <link rel="stylesheet" href="./worlds.css">
   <style>
     :root { color-scheme: dark; }
@@ -37,20 +37,21 @@
   <div class="world" id="world">
     <div class="wrap">
       <div class="bar">
-        <h1>lanes-kit</h1>
+        <h1>Orbitals</h1>
         <select id="scenario" aria-label="scenario"></select>
         <select id="theme" aria-label="theme"></select>
         <button id="play" type="button">Play</button>
         <input id="scrub" type="range" min="0" max="30" step="0.02" value="0" aria-label="timeline">
         <span class="clock" id="clock">0.00 s</span>
         <a href="./gallery.html">Gallery</a>
+        <a href="./elements.html">Elements</a>
       </div>
       <p class="blurb" id="blurb"></p>
       <div id="panel"></div>
     </div>
   </div>
   <script type="module">
-    import { THEME_NAMES, THEMES, mountLanesPanel } from '../dist/lanes-kit.js'
+    import { THEME_NAMES, THEMES, mountLanesPanel } from '../dist/orbitals.js'
     import { SCENARIOS } from './scenarios.js'
     import { chooseOrb, pairedTheme } from './orbs.js'
 

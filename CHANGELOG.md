@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0
+
+**lanes-kit is now Orbitals** (`@kvnloo/orbitals`, repo `kvnloo/orbitals`), and gains the AODL Orchestration Elements layer.
+The voice-lanes renderers are byte-identical to 0.2.0 (`test/snapshots.json` is unchanged), the `.lk-*` classes and
+`data-lk-theme` are unchanged, and every old import and CDN URL still works.
+
+### Added
+- **AODL Orchestration Elements**: all 15 AODL swarm topologies plus `C(RAID)` and the fail-closed `unknown` tile, as animated
+  elements in a four-family periodic table (Linear & Bounded, Fan-out & Hub, Shared State & Governance, Peer & Emergent).
+  `renderElement`, `renderElementCard`, `renderElementsTable`, `elementFromAodl`, `mountElement`, `mountElementCard`, runtime
+  states, 8 themes. The encodings are pinned in `src/aodl-data.js` and re-synced from `kvnloo/aodl` with `npm run sync:aodl`.
+- `@kvnloo/orbitals/elements`: the elements layer as a standalone bundle (`dist/elements.js`).
+- `demo/elements.html`: the Orchestration Elements periodic-table demo
+  (<https://kvnloo.github.io/orbitals/demo/elements.html>).
+
+### Changed
+- **Renamed** `lanes-kit` -> `@kvnloo/orbitals`; repo, homepage, bugs and demo URLs now point at `kvnloo/orbitals`.
+  Primary files: `dist/orbitals.js`, `dist/orbitals.css`, `dist/orbitals.base.css` (export map: `.`, `./orbitals.css`, `./base.css`).
+- Bundle banners read `orbitals 0.3.0`; the demo pages, scripts and tests import `dist/orbitals.js`.
+
+### Compatibility
+- `dist/lanes-kit.js` (an `export * from './orbitals.js'` shim), `dist/lanes-kit.css` and `dist/lanes-kit.base.css`
+  (copies of the orbitals files) are still built and exported as `@kvnloo/orbitals/lanes-kit` and `@kvnloo/orbitals/lanes-kit.css`,
+  so Dash, z0code, Hermes Talk, TV and pinned CDN links keep working unchanged.
+
 ## Unreleased
 
 ### Added

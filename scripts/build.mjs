@@ -1,11 +1,14 @@
 // Build the committed dist/ (no-build consumers load these straight from a CDN or a git checkout):
-//   dist/lanes-kit.js            core: every renderer and mount, both orb adapters registered (thinking-orbs
+//   dist/orbitals.js            core: every renderer and mount, all orb adapters registered (thinking-orbs
 //                                engine and ice-orb inlined), one ESM file
+//   dist/elements.js             the Orchestration Elements layer alone (catalog, renderers, mounts)
 //   dist/adapters/<name>.js      one orb adapter + its library, standalone (registerOrbAdapter seam)
-//   dist/lanes-kit.base.css      layout and components, theme-agnostic
+//   dist/orbitals.base.css      layout and components, theme-agnostic
 //   dist/themes/<name>.css       one theme: generated tokens from src/themes.js (colours, role and
 //                                provider hues, motion) + the theme's hand-written CSS (src/themes/<name>.css)
-//   dist/lanes-kit.css           base + every theme
+//   dist/orbitals.css           base + every theme
+//   dist/lanes-kit.{js,css,base.css}  backwards-compatible aliases of the three above (the package was lanes-kit
+//                                before 0.3.0): existing imports and CDN URLs keep working
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { build } from 'esbuild'
 import { THEMES, THEME_NAMES } from '../src/themes.js'
@@ -15,16 +18,18 @@ const CREDIT = 'Bundles thinking-orbs/engine (MIT, Jakub Antalik), ice-orb (MIT,
 mkdirSync('dist/adapters', { recursive: true })
 mkdirSync('dist/themes', { recursive: true })
 const common = { bundle: true, format: 'esm', platform: 'neutral', target: 'es2020', legalComments: 'inline' }
-await build({ ...common, entryPoints: ['src/index.js'], outfile: 'dist/lanes-kit.js', banner: { js: `/*! lanes-kit ${pkg.version} | MIT | Kevin Rajan. ${CREDIT} */` } })
+await build({ ...common, entryPoints: ['src/index.js'], outfile: 'dist/orbitals.js', banner: { js: `/*! orbitals ${pkg.version} | MIT | Kevin Rajan. ${CREDIT} */` } })
+// The Orchestration Elements layer on its own: catalog, renderers and mounts, no orb engines.
+await build({ ...common, entryPoints: ['src/elements-entry.js'], outfile: 'dist/elements.js', banner: { js: `/*! orbitals ${pkg.version} elements | MIT | Kevin Rajan. AODL encodings (kvnloo/aodl) pinned in src/aodl-data.js. */` } })
 for (const name of ['thinking-orbs', 'ice-orb']) {
-  await build({ ...common, entryPoints: [`src/adapters/${name}.js`], outfile: `dist/adapters/${name}.js`, banner: { js: `/*! lanes-kit ${pkg.version} adapters/${name} | MIT | Kevin Rajan. ${CREDIT} */` } })
+  await build({ ...common, entryPoints: [`src/adapters/${name}.js`], outfile: `dist/adapters/${name}.js`, banner: { js: `/*! orbitals ${pkg.version} adapters/${name} | MIT | Kevin Rajan. ${CREDIT} */` } })
 }
 
 // The jarvis-orb adapter draws with three.js, so it is its own bundle (three is inlined and tree-shaken);
 // the core above stays dependency-free and carries only the vector build of the same orb.
 await build({
   ...common, minify: true, entryPoints: ['src/adapters/jarvis-orb.js'], outfile: 'dist/adapters/jarvis-orb.js',
-  banner: { js: `/*! lanes-kit ${pkg.version} adapters/jarvis-orb | MIT | Kevin Rajan. Bundles TheStack-ai/jarvis-orb's orb (MIT, thestack-ai) and three (MIT, three.js authors). */` }
+  banner: { js: `/*! orbitals ${pkg.version} adapters/jarvis-orb | MIT | Kevin Rajan. Bundles TheStack-ai/jarvis-orb's orb (MIT, thestack-ai) and three (MIT, three.js authors). */` }
 })
 
 /** Theme tokens generated from the JS theme (one source of truth for colours and motion). */
@@ -42,12 +47,19 @@ function tokens(th) {
 }
 
 const base = readFileSync('src/css/base.css', 'utf8')
-const head = `/*! lanes-kit ${pkg.version} | MIT | Kevin Rajan */\n`
-writeFileSync('dist/lanes-kit.base.css', head + base)
+const head = `/*! orbitals ${pkg.version} | MIT | Kevin Rajan */\n`
+writeFileSync('dist/orbitals.base.css', head + base)
 const themeCss = {}
 for (const name of THEME_NAMES) {
   themeCss[name] = tokens(THEMES[name]) + readFileSync(`src/themes/${name}.css`, 'utf8')
   writeFileSync(`dist/themes/${name}.css`, head + themeCss[name])
 }
-writeFileSync('dist/lanes-kit.css', head + base + '\n' + THEME_NAMES.map(n => themeCss[n]).join('\n'))
-for (const f of ['dist/lanes-kit.js', 'dist/adapters/thinking-orbs.js', 'dist/adapters/ice-orb.js', 'dist/adapters/jarvis-orb.js', 'dist/lanes-kit.base.css', 'dist/lanes-kit.css', ...THEME_NAMES.map(n => `dist/themes/${n}.css`)]) console.log(f, statSync(f).size, 'bytes')
+writeFileSync('dist/orbitals.css', head + base + '\n' + THEME_NAMES.map(n => themeCss[n]).join('\n'))
+
+// Backwards compatibility: the package was `lanes-kit` until 0.3.0. Keep every old file name alive.
+writeFileSync('dist/lanes-kit.js', `/*! orbitals ${pkg.version} (lanes-kit compat) | MIT | Kevin Rajan. ${CREDIT} */\nexport * from './orbitals.js'\n`)
+writeFileSync('dist/lanes-kit.base.css', readFileSync('dist/orbitals.base.css'))
+writeFileSync('dist/lanes-kit.css', readFileSync('dist/orbitals.css'))
+
+const OUT = ['dist/orbitals.js', 'dist/elements.js', 'dist/adapters/thinking-orbs.js', 'dist/adapters/ice-orb.js', 'dist/adapters/jarvis-orb.js', 'dist/orbitals.base.css', 'dist/orbitals.css', ...THEME_NAMES.map(n => `dist/themes/${n}.css`), 'dist/lanes-kit.js', 'dist/lanes-kit.base.css', 'dist/lanes-kit.css']
+for (const f of OUT) console.log(f.padEnd(34), String(statSync(f).size).padStart(8), 'bytes')

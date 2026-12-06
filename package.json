@@ -1,28 +1,37 @@
 {
-  "name": "lanes-kit",
-  "version": "0.2.0",
-  "description": "Voice lanes UI layer: helper-model lanes orbiting a voice orb, a results blackboard and a council, on top of any orb library. Framework-free, 8 themes, a one-screen phone layout.",
+  "name": "@kvnloo/orbitals",
+  "version": "0.3.0",
+  "description": "Agent orchestration UI elements and voice lanes: AODL swarm topologies as animated elements, orbiting lanes, blackboard and council on top of any orb library. Framework-free, 8 themes.",
   "type": "module",
   "license": "MIT",
   "author": "Kevin Rajan",
-  "homepage": "https://github.com/kvnloo/lanes-kit#readme",
+  "homepage": "https://github.com/kvnloo/orbitals#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kvnloo/lanes-kit.git"
+    "url": "git+https://github.com/kvnloo/orbitals.git"
   },
-  "bugs": "https://github.com/kvnloo/lanes-kit/issues",
-  "main": "./dist/lanes-kit.js",
-  "module": "./dist/lanes-kit.js",
+  "bugs": "https://github.com/kvnloo/orbitals/issues",
+  "main": "./dist/orbitals.js",
+  "module": "./dist/orbitals.js",
   "exports": {
     ".": {
+      "import": "./dist/orbitals.js",
+      "default": "./dist/orbitals.js"
+    },
+    "./elements": {
+      "import": "./dist/elements.js",
+      "default": "./dist/elements.js"
+    },
+    "./orbitals.css": "./dist/orbitals.css",
+    "./base.css": "./dist/orbitals.base.css",
+    "./lanes-kit": {
       "import": "./dist/lanes-kit.js",
       "default": "./dist/lanes-kit.js"
     },
+    "./lanes-kit.css": "./dist/lanes-kit.css",
     "./adapters/thinking-orbs": "./dist/adapters/thinking-orbs.js",
     "./adapters/ice-orb": "./dist/adapters/ice-orb.js",
     "./adapters/jarvis-orb": "./dist/adapters/jarvis-orb.js",
-    "./lanes-kit.css": "./dist/lanes-kit.css",
-    "./base.css": "./dist/lanes-kit.base.css",
     "./themes/*.css": "./dist/themes/*.css",
     "./themes/*": "./dist/themes/*.css",
     "./src": "./src/index.js",
@@ -40,6 +49,12 @@
     "*.css"
   ],
   "keywords": [
+    "orbitals",
+    "aodl",
+    "orchestration",
+    "swarm",
+    "topologies",
+    "elements",
     "voice",
     "agents",
     "lanes",
@@ -60,7 +75,8 @@
     "test:look": "node scripts/jarvis-look-check.mjs --only=look",
     "test:bloom": "node scripts/jarvis-look-check.mjs --only=bloom",
     "test:all": "node --test test/ && node scripts/render-check.mjs && node scripts/phone-check.mjs && node scripts/context-check.mjs && node scripts/jarvis-check.mjs && node scripts/jarvis-look-check.mjs && node scripts/jarvis-label-check.mjs",
-    "demo": "node scripts/serve.mjs"
+    "demo": "node scripts/serve.mjs",
+    "sync:aodl": "node scripts/sync-aodl.mjs"
   },
   "dependencies": {
     "ice-orb": "github:kvnloo/ice-orb#9df5a62c7e6d5a6b6d24216837c6a21a3e64fda3",

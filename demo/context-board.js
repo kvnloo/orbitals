@@ -4,7 +4,7 @@
 //   - the v1 ops write every draft, verify and correction to the classic blackboard (what v1 lists);
 //   - the v2 events feed contextTimeline(): slots, evidence, decisions, heard-tracking, topics, call end.
 // Neutral data. Kept out of SCENARIOS so the existing render and phone checks run exactly as before.
-import { contextTimeline, createScenario } from '../dist/lanes-kit.js'
+import { contextTimeline, createScenario } from '../dist/orbitals.js'
 
 const lane = (id, role, model, since, extra = {}) => ({ id, role, model, since, ...extra })
 const LANES = [

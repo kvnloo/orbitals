@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 | MIT | Kevin Rajan */
+/*! orbitals 0.3.0 | MIT | Kevin Rajan */
 /* generated from src/themes.js: motion personality and the hue per role ring / provider */
 .lk-root[data-lk-theme='talk'] {
   --lk-motion-ease: 440ms;
@@ -35,3 +35,5 @@
 /* per-theme phone surfaces: an opaque sheet colour and a few structural touches */
 .lk-root[data-lk-theme='talk'] { --lk-solid: #161616; }
 .lk-panel[data-lk-layout='phone'][data-lk-theme='talk'] { background: #101010; }
+/* orchestration elements: talk tiles */
+.lk-root[data-lk-theme='talk'] .lk-el-card, .lk-el-card.lk-root[data-lk-theme='talk'] { --lk-el-surface: #141414; }

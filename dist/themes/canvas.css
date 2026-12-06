@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 | MIT | Kevin Rajan */
+/*! orbitals 0.3.0 | MIT | Kevin Rajan */
 /* generated from src/themes.js: motion personality and the hue per role ring / provider */
 .lk-root[data-lk-theme='canvas'] {
   --lk-motion-ease: 440ms;
@@ -31,3 +31,5 @@
   background: var(--lk-bg);
 }
 .lk-root[data-lk-theme='canvas'] { --lk-solid: #0e3245; }
+/* orchestration elements: canvas tiles */
+.lk-root[data-lk-theme='canvas'] .lk-el-card, .lk-el-card.lk-root[data-lk-theme='canvas'] { --lk-el-surface: rgba(12, 44, 60, 0.85); box-shadow: 0 10px 30px rgba(2, 14, 22, 0.35); }

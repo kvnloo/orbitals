@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { CB_LAYOUT, cardKind, combineConfidence, contextBoard, contextInit, contextReduce, contextTimeline, isHeard, panelParts, readContext, renderContextBoard, renderVoiceSees } from '../dist/lanes-kit.js'
+import { CB_LAYOUT, cardKind, combineConfidence, contextBoard, contextInit, contextReduce, contextTimeline, isHeard, panelParts, readContext, renderContextBoard, renderVoiceSees } from '../dist/orbitals.js'
 import { contextBoard as scenario } from '../demo/context-board.js'
 
 const fold = (events, opts) => events.reduce((s, e) => contextReduce(s, e), contextInit(opts))

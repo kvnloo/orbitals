@@ -35,7 +35,7 @@ try {
 
   // Everything below runs in the page, on the real adapter and theme.
   const report = await page.evaluate(async STATES => {
-    const { THEMES } = await import('/dist/lanes-kit.js')
+    const { THEMES } = await import('/dist/orbitals.js')
     const { jarvisOrbAdapter: ad, setJarvisRenderer } = window.__jarvisOrb
     const th = THEMES.jarvis
     const cap = { cx: 100, cy: 100, size: 84, theme: th }
@@ -126,7 +126,7 @@ try {
   await rp.goto(`${base}/demo/?capture&orb=jarvis`)
   await rp.waitForFunction(() => window.__lanesKit && window.__jarvisOrb)
   const rm = await rp.evaluate(async () => {
-    const { mountVoiceOrb } = await import('/dist/lanes-kit.js')
+    const { mountVoiceOrb } = await import('/dist/orbitals.js')
     const el = document.createElement('div'); document.body.append(el)
     const orb = mountVoiceOrb(el, { theme: 'jarvis', orb: 'jarvis-orb', state: 'thinking' })
     orb.seek(1); const a = el.innerHTML

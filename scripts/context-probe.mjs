@@ -1,7 +1,7 @@
 // Quick probe: print the context board readout at each moment of the context-board scenario.
 //   node scripts/context-probe.mjs
 import { contextBoard } from '../demo/context-board.js'
-import { readContext, renderContextBoard } from '../dist/lanes-kit.js'
+import { readContext, renderContextBoard } from '../dist/orbitals.js'
 
 for (const [name, t] of Object.entries(contextBoard.moments)) {
   const st = contextBoard.timeline.at(t)

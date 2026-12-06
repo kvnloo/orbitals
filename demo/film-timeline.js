@@ -4,7 +4,7 @@
 // asks whether the test run passed and why CI went red, then barges in to narrow the question.
 // Same export shape as timeline.js (DURATION, LANES, reads, viewAt, MOMENTS) so the demo page and
 // the render check can load either one.
-import { createBlackboard, feedFrom, normalize } from '../dist/lanes-kit.js'
+import { createBlackboard, feedFrom, normalize } from '../dist/orbitals.js'
 
 export const BEAT = 60 / 83
 const b = k => Math.round(k * BEAT * 1000) / 1000

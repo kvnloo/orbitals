@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { THEME_NAMES, renderLanesPanel, renderLaneOrbit } from '../dist/lanes-kit.js'
+import { THEME_NAMES, renderLanesPanel, renderLaneOrbit } from '../dist/orbitals.js'
 import { SCENARIOS, STATES } from '../demo/scenarios.js'
 
 const sample = d => [0, d * 0.13, d * 0.37, d * 0.5, d * 0.71, d * 0.93, d]

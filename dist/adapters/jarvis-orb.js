@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 adapters/jarvis-orb | MIT | Kevin Rajan. Bundles TheStack-ai/jarvis-orb's orb (MIT, thestack-ai) and three (MIT, three.js authors). */
+/*! orbitals 0.3.0 adapters/jarvis-orb | MIT | Kevin Rajan. Bundles TheStack-ai/jarvis-orb's orb (MIT, thestack-ai) and three (MIT, three.js authors). */
 var cx=Math.PI*2,un=i=>i<0?0:i>1?1:i;var hs=i=>(i=un(i),i<.5?4*i*i*i:1-Math.pow(-2*i+2,3)/2);var it=i=>{let e=(Math.round(i*10)/10).toFixed(1);return e==="-0.0"?"0.0":e},Ht=i=>(Math.round(i*100)/100).toFixed(2);/*! Jarvis orb reactions, ported from TheStack-ai/jarvis-orb orb/src/orb.js (https://github.com/TheStack-ai/jarvis-orb,
  *  MIT, Copyright (c) 2026 thestack-ai; the licence notice is in ./LICENSE and is bundled into
  *  dist/adapters/jarvis-orb.js). The uniforms, idle values, per-event targets and timings below are the

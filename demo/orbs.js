@@ -2,7 +2,7 @@
 // (dist/adapters/jarvis-orb.js, its own bundle with three inlined) and registers it over the core's
 // dependency-free vector build; `?jarvis=vector` keeps the vector build. Any other value is passed through
 // (thinking-orbs, ice-orb). `?orb=jarvis` with no ?theme picks the jarvis theme, which is what it is paired with.
-import { registerOrbAdapter } from '../dist/lanes-kit.js'
+import { registerOrbAdapter } from '../dist/orbitals.js'
 
 export const ORB_ALIAS = { jarvis: 'jarvis-orb' }
 

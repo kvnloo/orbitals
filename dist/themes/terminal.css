@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 | MIT | Kevin Rajan */
+/*! orbitals 0.3.0 | MIT | Kevin Rajan */
 /* generated from src/themes.js: motion personality and the hue per role ring / provider */
 .lk-root[data-lk-theme='terminal'] {
   --lk-motion-ease: 420ms;
@@ -96,3 +96,10 @@
 .lk-root[data-lk-theme='terminal'] .lk-call-state { font-size: 15px; }
 .lk-root[data-lk-theme='terminal'] .lk-caret { animation: lk-blink 1s steps(1) infinite; }
 .lk-root.lk-panel[data-lk-theme='terminal'] { border: 1px solid var(--lk-border); }
+/* orchestration elements: terminal tiles */
+.lk-root[data-lk-theme='terminal'] .lk-el-card, .lk-el-card.lk-root[data-lk-theme='terminal'] { --lk-el-surface: #0d110e; }
+.lk-root[data-lk-theme='terminal'] .lk-el-card::before, .lk-el-card.lk-root[data-lk-theme='terminal']::before { height: 1px; opacity: 1; }
+.lk-root[data-lk-theme='terminal'] .lk-el-sym, .lk-el-card.lk-root[data-lk-theme='terminal'] .lk-el-sym { font-size: 1.15rem; }
+.lk-root[data-lk-theme='terminal'] .lk-el-sym::before, .lk-el-card.lk-root[data-lk-theme='terminal'] .lk-el-sym::before { content: '['; color: var(--lk-muted); }
+.lk-root[data-lk-theme='terminal'] .lk-el-sym::after, .lk-el-card.lk-root[data-lk-theme='terminal'] .lk-el-sym::after { content: ']'; color: var(--lk-muted); }
+.lk-root[data-lk-theme='terminal'] .lk-el-status, .lk-root[data-lk-theme='terminal'] .lk-el-pill, .lk-el-card.lk-root[data-lk-theme='terminal'] .lk-el-status, .lk-el-card.lk-root[data-lk-theme='terminal'] .lk-el-pill { border-radius: 0; }

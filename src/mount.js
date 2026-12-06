@@ -12,6 +12,7 @@ import { n2 } from './math.js'
 import { renderLaneRail } from './rail.js'
 import { renderBlackboardFeed } from './feedView.js'
 import { buildView } from './script.js'
+import { renderElement, renderElementCard } from './elementView.js'
 import { theme } from './themes.js'
 
 const KEEP = 400 // reads kept for history
@@ -343,3 +344,40 @@ export function mountBlackboardFeed(el, opts = {}) {
   loop.start()
   return { update(json, config) { store.update(json, config); loop.kick() }, seek: t => loop.seek(t), destroy() { loop.destroy(); el.innerHTML = '' } }
 }
+
+/**
+ * The loop behind mountElement / mountElementCard: one pure render per frame (skipped when the markup is
+ * unchanged, so still states cost nothing), hover pauses the choreography, reduced motion draws one frame.
+ */
+function mountElementWith(render, el, opts) {
+  let th = theme(opts.theme)
+  let spec = opts.spec ?? opts.element ?? opts.id ?? 'unknown'
+  let state = opts.state ?? null
+  const cache = {}
+  const asObj = s => (typeof s === 'string' ? { id: s } : s && typeof s === 'object' ? s : { id: 'unknown' })
+  const current = () => (state ? { ...asObj(spec), state } : spec)
+  el.classList.add('lk-root')
+  el.dataset.lkTheme = th.name
+  let loop
+  loop = createLoop((t, orbitT, reduce) => {
+    setHtml(el, render(current(), orbitT, { ...opts, theme: th, reduce, root: false, size: opts.size ?? null }), cache, 'el')
+  }, opts)
+  if (opts.hover !== false && typeof el.addEventListener === 'function') loop.hover(el)
+  loop.start()
+  return {
+    /** Replace the element spec (an id or `{ id, state, provider, effort, nodes, ... }`). */
+    update(next) { if (next != null) { spec = next; if (typeof next === 'object' && next.state) state = next.state } loop.kick() },
+    /** Set the observed runtime state: running / claimed / paused / stale / blocked. */
+    setState(s) { state = s ?? null; loop.kick() },
+    setTheme(name) { th = theme(name); el.dataset.lkTheme = th.name; loop.kick() },
+    seek: t => loop.seek(t),
+    get spec() { return current() },
+    destroy() { loop.destroy(); el.innerHTML = '' }
+  }
+}
+
+/** Mount a live Orchestration Element stage (renderElement) into `el`. */
+export function mountElement(el, opts = {}) { return mountElementWith(renderElement, el, opts) }
+
+/** Mount a live periodic-table tile (renderElementCard) into `el`. */
+export function mountElementCard(el, opts = {}) { return mountElementWith(renderElementCard, el, opts) }

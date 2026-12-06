@@ -2,7 +2,7 @@
 // lanes (with spin-up times), the voice's track, and timed board operations. viewAt(t) is pure, so
 // ?scenario=<id>&t=<s> and window.__lanesKit.seek(t) are frame-exact. Content is neutral and
 // Talk-shaped. Imports the committed bundle, so it runs from a static server with no build.
-import { createScenario } from '../dist/lanes-kit.js'
+import { createScenario } from '../dist/orbitals.js'
 
 const lane = (id, role, model, since, extra = {}) => ({ id, role, model, since, ...extra })
 const thinking = (ls, epoch = 0, gap = 0.35) => ls.map(l => [l.since + gap, b => b.setLane(l.id, 'thinking', { epoch })])

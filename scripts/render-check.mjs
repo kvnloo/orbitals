@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { serve } from './serve.mjs'
 import { SCENARIOS } from '../demo/scenarios.js'
-import { THEME_NAMES } from '../dist/lanes-kit.js'
+import { THEME_NAMES } from '../dist/orbitals.js'
 
 const out = process.argv.slice(2).find(a => !a.startsWith('--')) ?? 'shots'
 mkdirSync(out, { recursive: true })

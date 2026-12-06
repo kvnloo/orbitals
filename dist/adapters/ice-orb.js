@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 adapters/ice-orb | MIT | Kevin Rajan. Bundles thinking-orbs/engine (MIT, Jakub Antalik), ice-orb (MIT, Kevin Rajan) and the vector build of the jarvis orb (MIT, thestack-ai). */
+/*! orbitals 0.3.0 adapters/ice-orb | MIT | Kevin Rajan. Bundles thinking-orbs/engine (MIT, Jakub Antalik), ice-orb (MIT, Kevin Rajan) and the vector build of the jarvis orb (MIT, thestack-ai). */
 
 // node_modules/ice-orb/dist/ice-orb-bare.js
 /*! ice-orb 0.1.0 | MIT | Kevin Rajan */

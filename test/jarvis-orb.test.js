@@ -347,8 +347,10 @@ test('jarvis planets: fast lanes visibly faster, born from the orb\'s surface (c
 })
 
 test('dist: the core carries no three.js; the jarvis adapter bundle is self-contained and carries the original\'s licence', () => {
-  const core = readFileSync(new URL('dist/lanes-kit.js', root), 'utf8')
+  const core = readFileSync(new URL('dist/orbitals.js', root), 'utf8')
   assert.ok(!/from\s*["']three["']/.test(core) && !/WebGLRenderer/.test(core), 'core is dependency-free')
+  const compat = readFileSync(new URL('dist/lanes-kit.js', root), 'utf8')
+  assert.ok(!/WebGLRenderer/.test(compat) && /export \* from '\.\/orbitals\.js'/.test(compat), 'the lanes-kit compat shim re-exports the core and carries no three.js')
   const adapter = readFileSync(new URL('dist/adapters/jarvis-orb.js', root), 'utf8')
   assert.ok(!/^import\s.*from\s*["']three["']/m.test(adapter), 'three is inlined')
   assert.match(adapter, /WebGLRenderer/)
@@ -356,7 +358,7 @@ test('dist: the core carries no three.js; the jarvis adapter bundle is self-cont
   assert.match(adapter, /Copyright \(c\) 2026 thestack-ai/)
   assert.match(adapter, /Permission is hereby granted/)
   assert.match(readFileSync(new URL('src/adapters/jarvis-orb/LICENSE', root), 'utf8'), /Copyright \(c\) 2026 thestack-ai/)
-  for (const f of ['dist/adapters/jarvis-orb.js', 'dist/lanes-kit.js', 'README.md']) assert.match(readFileSync(new URL(f, root), 'utf8'), /thestack-ai/i, `${f} credits the orb`)
+  for (const f of ['dist/adapters/jarvis-orb.js', 'dist/orbitals.js', 'dist/lanes-kit.js', 'README.md']) assert.match(readFileSync(new URL(f, root), 'utf8'), /thestack-ai/i, `${f} credits the orb`)
   const pkg = JSON.parse(readFileSync(new URL('package.json', root)))
   assert.equal(pkg.exports['./adapters/jarvis-orb'], './dist/adapters/jarvis-orb.js')
   assert.ok(!pkg.dependencies.three, 'three is not a runtime dependency of the core')

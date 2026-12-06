@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lanes-kit gallery</title>
-  <link rel="stylesheet" href="../dist/lanes-kit.css">
+  <title>Orbitals gallery</title>
+  <link rel="stylesheet" href="../dist/orbitals.css">
   <link rel="stylesheet" href="./worlds.css">
   <style>
     :root { color-scheme: dark; }
@@ -40,13 +40,14 @@
 </head>
 <body>
   <header>
-    <h1>lanes-kit · gallery</h1>
+    <h1>Orbitals · gallery</h1>
     <select id="scenario" aria-label="scenario"></select>
     <button id="play" type="button">Pause</button>
     <input id="scrub" type="range" min="0" max="30" step="0.02" value="0" aria-label="timeline">
     <span class="clock" id="clock">0.00 s</span>
     <select id="stateTheme" aria-label="theme for the states strip"></select>
     <a href="./index.html">Demo</a>
+    <a href="./elements.html">Elements</a>
   </header>
   <main>
     <h2 id="gridTitle">Every theme, same scenario, same t</h2>
@@ -57,7 +58,7 @@
     <div class="states" id="states"></div>
   </main>
   <script type="module">
-    import { THEME_NAMES, THEMES, mountLanesPanel, renderLaneOrbit, renderLaneRail, renderBlackboardFeed, renderCallLine } from '../dist/lanes-kit.js'
+    import { THEME_NAMES, THEMES, mountLanesPanel, renderLaneOrbit, renderLaneRail, renderBlackboardFeed, renderCallLine } from '../dist/orbitals.js'
     import { SCENARIOS, STATES } from './scenarios.js'
     import { chooseOrb } from './orbs.js'
 

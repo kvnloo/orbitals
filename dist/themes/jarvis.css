@@ -1,4 +1,4 @@
-/*! lanes-kit 0.2.0 | MIT | Kevin Rajan */
+/*! orbitals 0.3.0 | MIT | Kevin Rajan */
 /* generated from src/themes.js: motion personality and the hue per role ring / provider */
 .lk-root[data-lk-theme='jarvis'] {
   --lk-motion-ease: 450ms;
@@ -172,3 +172,6 @@
 
 /* ---- bloom stays in the orb: its box is feathered so no glow reaches the first text row */
 .lk-root[data-lk-theme='jarvis'] .lk-orbit image { -webkit-mask-image: radial-gradient(closest-side, #000 92%, transparent 100%); mask-image: radial-gradient(closest-side, #000 92%, transparent 100%); }
+/* orchestration elements: jarvis tiles */
+.lk-root[data-lk-theme='jarvis'] .lk-el-card, .lk-el-card.lk-root[data-lk-theme='jarvis'] { --lk-el-surface: #07080c; border-color: rgba(140, 180, 230, 0.16); }
+.lk-root[data-lk-theme='jarvis'] .lk-el-sym, .lk-el-card.lk-root[data-lk-theme='jarvis'] .lk-el-sym { font-weight: 500; letter-spacing: 0.04em; }
