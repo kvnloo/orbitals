@@ -61,5 +61,66 @@ writeFileSync('dist/lanes-kit.js', `/*! orbitals ${pkg.version} (lanes-kit compa
 writeFileSync('dist/lanes-kit.base.css', readFileSync('dist/orbitals.base.css'))
 writeFileSync('dist/lanes-kit.css', readFileSync('dist/orbitals.css'))
 
-const OUT = ['dist/orbitals.js', 'dist/elements.js', 'dist/adapters/thinking-orbs.js', 'dist/adapters/ice-orb.js', 'dist/adapters/jarvis-orb.js', 'dist/orbitals.base.css', 'dist/orbitals.css', ...THEME_NAMES.map(n => `dist/themes/${n}.css`), 'dist/lanes-kit.js', 'dist/lanes-kit.base.css', 'dist/lanes-kit.css']
+// Self-contained floating-orb WebView stage (zero network calls, transparent canvas, 120Hz-ready).
+// Consumed directly by app.zer0.z0live, Elements mobile, and Taku OS hosts without duplicating orb code.
+await build({
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: 'es2020',
+  minify: true,
+  legalComments: 'none',
+  entryPoints: ['src/orb-stage-entry.js'],
+  outfile: 'dist/orb-stage.js',
+  banner: { js: `/*! orbitals ${pkg.version} orb-stage | MIT | Kevin Rajan. ${CREDIT} */` }
+})
+const stageCss = readFileSync('dist/orbitals.css', 'utf8')
+const stageJs = readFileSync('dist/orb-stage.js', 'utf8').replaceAll('</script>', '<\\/script>')
+const stageHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: none;
+}
+#z0-orb-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+}
+#z0-orb-stage.lk-root, #z0-orb-stage .lk-root {
+  background: transparent !important;
+  color-scheme: dark;
+}
+#z0-orb-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+${stageCss}
+</style>
+</head>
+<body>
+<div id="z0-orb-stage"></div>
+<script>${stageJs}</script>
+</body>
+</html>
+`
+writeFileSync('dist/orb-stage.html', stageHtml)
+
+const OUT = ['dist/orbitals.js', 'dist/elements.js', 'dist/orb-stage.js', 'dist/orb-stage.html', 'dist/adapters/thinking-orbs.js', 'dist/adapters/ice-orb.js', 'dist/adapters/jarvis-orb.js', 'dist/orbitals.base.css', 'dist/orbitals.css', ...THEME_NAMES.map(n => `dist/themes/${n}.css`), 'dist/lanes-kit.js', 'dist/lanes-kit.base.css', 'dist/lanes-kit.css']
 for (const f of OUT) console.log(f.padEnd(34), String(statSync(f).size).padStart(8), 'bytes')
