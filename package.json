@@ -22,6 +22,8 @@
       "import": "./dist/elements.js",
       "default": "./dist/elements.js"
     },
+    "./orb-stage.html": "./dist/orb-stage.html",
+    "./orb-stage.js": "./dist/orb-stage.js",
     "./orbitals.css": "./dist/orbitals.css",
     "./base.css": "./dist/orbitals.base.css",
     "./lanes-kit": {
